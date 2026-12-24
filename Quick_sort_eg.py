@@ -1,23 +1,48 @@
-def quick_sort(arr): 
+part = 0
+swaps = 0
+comp = 0
 
-    if len(arr) <= 1: 
+def quick_sort(arr):
+    global part, swaps, comp
 
-        return arr 
+    if len(arr) <= 1:
+        return arr
 
-    pivot = arr[0] 
+    piv = arr[0]
 
-    left = [x for x in arr[1:] if x <= pivot] 
-    right = [x for x in arr[1:] if x > pivot] 
-    return quick_sort(left) + [pivot] + quick_sort(right) 
-n = int(input("Enter number of elements: ")) 
-arr = [] 
+    part += 1
 
-for i in range(n): 
+    left = []
+    right = []
 
-    num = int(input("Enter element: ")) 
+    for x in arr[1:]:
+        comp += 1
 
-    arr.append(num) 
+        if x <= piv:
+            left.append(x)
+            swaps += 1
+        else:
+            right.append(x)
+            swaps += 1
 
-print("Original Array:", arr) 
-arr = quick_sort(arr) 
-print("Sorted Array:", arr) 
+    print("Pivot:", piv)
+    print("Left:", left)
+    print("Right:", right)
+
+    return quick_sort(left) + [piv] + quick_sort(right)
+n = int(input("Enter number of elements: "))
+
+arr = []
+
+for i in range(n):
+    num = int(input("Enter element: "))
+    arr.append(num)
+
+print("Original Array:", arr)
+
+arr = quick_sort(arr)
+
+print("Sorted Array:", arr)
+print("No. of Partitions:", part)
+print("No. of Swaps:", swaps)
+print("No. of Comparisons:", comp)
